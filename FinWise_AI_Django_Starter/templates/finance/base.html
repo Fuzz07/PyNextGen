@@ -1,8 +1,0 @@
-{% load static %}
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}FinWise AI{% endblock %}</title><link rel="stylesheet" href="{% static 'finance/app.css' %}"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
-<body><div class="app-shell">
-{% if user.is_authenticated %}<aside class="sidebar"><a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">F</span> FinWise<span class="ai">AI</span></a><div class="nav-label">WORKSPACE</div>
-<a href="{% url 'dashboard' %}">◫ Dashboard</a><a href="{% url 'transactions' %}">⇄ Transactions</a><a href="{% url 'budgets' %}">▤ Budgets</a><a href="{% url 'debts' %}">◷ Debt management</a><a href="{% url 'savings' %}">◇ Savings goals</a><a href="{% url 'reminders' %}">♧ Reminders</a><a href="{% url 'ai_assistant' %}">✧ FinWise AI</a><a href="{% url 'reports' %}">▥ Reports</a><div class="sidebar-bottom"><span>{{ user.username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout">Sign out ↗</button></form></div></aside>{% endif %}
-<main class="main-area">{% if user.is_authenticated %}<header class="topbar"><span>Personal finance workspace</span><span class="avatar">{{ user.username|first|upper }}</span></header>{% endif %}
-{% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
-{% block content %}{% endblock %}</main></div></body></html>
